@@ -1,0 +1,29 @@
+# C++ & Build Artifacts
+build/
+bin/
+obj/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+
+# Python & Virtual Environments
+venv/
+env/
+ENV/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+
+# Data outputs
+data/outputs/*
+!data/outputs/.gitkeep
