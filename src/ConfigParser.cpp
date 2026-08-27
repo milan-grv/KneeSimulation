@@ -81,7 +81,7 @@ SceneData ConfigParser::loadScene(const std::string& filepath) {
     json j;
     try {
         file >> j;
-    } catch (const json::parse_error& e) {
+    } catch (const json::parse_error&) {
         throw std::runtime_error("JSON file parsing error.");
     }
 

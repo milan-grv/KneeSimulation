@@ -23,6 +23,8 @@ public:
     Eigen::Vector3d getPointAWorld() const;
     Eigen::Vector3d getPointBWorld() const;
 
+    void applyForces();
+
 private:
     std::string name;
     std::shared_ptr<Bone> boneA;
