@@ -1,0 +1,44 @@
+{
+  "bones": [
+    {
+      "name": "Femur",
+      "mass": 4.5,
+      "center_of_mass": [0.0, 0.0, 0.15],
+      "inertia_tensor": [
+        [0.05, 0.0, 0.0],
+        [0.0, 0.05, 0.0],
+        [0.0, 0.0, 0.05]
+      ],
+      "position": [0.0, 0.0, 0.5],
+      "insertion_points": {
+        "ACL_femur": [0.0, 0.0, -0.2]
+      }
+    },
+    {
+      "name": "Tibia",
+      "mass": 3.0,
+      "center_of_mass": [0.0, 0.0, -0.15],
+      "inertia_tensor": [
+        [0.03, 0.0, 0.0],
+        [0.0, 0.03, 0.0],
+        [0.0, 0.0, 0.03]
+      ],
+      "position": [0.0, 0.0, 0.0],
+      "insertion_points": {
+        "ACL_tibia": [0.0, 0.0, 0.2]
+      }
+    }
+  ],
+  "ligaments": [
+    {
+      "name": "ACL",
+      "bone_A": "Femur",
+      "site_A": "ACL_femur",
+      "bone_B": "Tibia",
+      "site_B": "ACL_tibia",
+      "rest_length": 0.08,
+      "stiffness": 1500.0,
+      "damping": 10.0
+    }
+  ]
+}

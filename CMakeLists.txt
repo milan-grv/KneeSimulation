@@ -26,5 +26,5 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(eigen)
 
-add_executable(KneeSimulation src/main.cpp src/Bone.cpp src/Ligament.cpp)
+add_executable(KneeSimulation src/main.cpp src/Bone.cpp src/Ligament.cpp src/ConfigParser.cpp)
 target_link_libraries(KneeSimulation PRIVATE nlohmann_json::nlohmann_json Eigen3::Eigen)
