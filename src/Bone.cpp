@@ -92,10 +92,10 @@ void Bone::resetAccumulators() {
     torque_accumulator.setZero();
 }
 
-void Bone::applyForce( const Eigen::Vector3d& force,
-                 const Eigen::Vector3d& point_in_world) {
+void Bone::applyForce(  const Eigen::Vector3d& force,
+                        const Eigen::Vector3d& point_in_world) {
     force_accumulator += force;
-    Eigen::Vector3d global_com = position + (orientation + center_of_mass);
+    Eigen::Vector3d global_com = position + (orientation * center_of_mass).eval();
     Eigen::Vector3d r = point_in_world - global_com; //shoulder force
     torque_accumulator += r.cross(force); //cross product
 }
