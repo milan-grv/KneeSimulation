@@ -15,10 +15,12 @@ public:
     void step(double dt);
 
     void run(double duration, double dt);
+
+    const std::vector<std::shared_ptr<Bone>>& getBones() const { return bones; }
 private:
     std::vector<std::shared_ptr<Bone>> bones;
     std::vector<std::shared_ptr<Ligament>> ligaments;
-        Eigen::Vector3d gravity;
+    Eigen::Vector3d gravity;
 };
 
 #endif
