@@ -1,15 +1,17 @@
 #include <iostream>
+#include "AppConfig.hpp"
 #include "SimulationEngine.hpp"
 
-int main() {
+int main(int argc, char* argv[]) {
     try {
-        SimulationEngine engine("config/knee_config.json");
+        AppConfig config = AppConfig::parse(argc, argv);
 
-        engine.run(1.0, 0.001);
+        SimulationEngine engine(config.config_path);
+        engine.run(config.duration, config.dt);
+
     } catch (const std::exception& e) {
-        std::cerr << "Fatal Simulation Error: " << e.what() << std::endl;
+        std::cerr << e.what() << std::endl;
         return 1;
     }
-
     return 0;
 }
