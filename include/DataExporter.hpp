@@ -2,25 +2,23 @@
 #define DATA_EXPORTER_HPP
 
 #include <string>
-#include <fstream>
 #include <vector>
 #include <memory>
+#include <fstream>
 #include "Bone.hpp"
+#include "Ligament.hpp"
 
 class DataExporter {
 public:
-    DataExporter(const std::string& filepath);
+    DataExporter(const std::string& bones_path, const std::string& ligs_path);
     ~DataExporter();
 
-    void open(const std::string& filepath);
-    void writeHeader();
-    void logFrame(double time, const std::vector<std::shared_ptr<Bone>>& bones);
-    void close();
-    bool isOpen() const { return file_.is_open(); }
+    void logBones(double time, const std::vector<std::shared_ptr<Bone>>& bones);
+    void logLigaments(double time, const std::vector<std::shared_ptr<Ligament>>& ligaments);
 
 private:
-    std::string file_path;
-    std::ofstream file_;
+    std::ofstream bones_file_;
+    std::ofstream ligs_file_;
 };
 
 #endif
